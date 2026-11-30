@@ -27,7 +27,7 @@ Why: herald is a service, not a security boundary, so a container is enough ([Q0
 
 Check on baz: `pct config 210`.
 
-`tag=10` makes this an access port. Proxmox adds and strips the tag, so herald never sees it. The DNS server goes in "DNS servers", not "DNS domain", which is a name suffix. The wizard suggested ID 203, and I changed it to 210 to match the zone.
+`tag=10` makes this an access port. Proxmox adds and strips the tag, so herald never sees it. The DNS server goes in "DNS servers", not "DNS domain", which is a name suffix.
 
 ## 3. Check the network
 

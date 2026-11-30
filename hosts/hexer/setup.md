@@ -59,8 +59,6 @@ open vnc://localhost:5977
 
 Installer choices: default language and keyboard, hostname `hexer`, domain left blank, the whole disk in one partition, and no desktop.
 
-The VNC `args:` line is still in the VM config. It only listens on localhost, but I should remove it once I don't need it.
-
 ## 4. Fix networking
 
 Why: after the first boot, eth0 was down and never tried DHCP.
@@ -157,7 +155,3 @@ sudo dhcpcd eth0        # start over with DISCOVER
 The release never reached herald. It's sent unicast and warden drops it ([I-20](../../docs/issues.md#i-20-unicast-dhcp-to-herald-is-dropped)). The new request was a broadcast, so the relay handled it, and herald's log showed `DHCPACK(eth0) 10.10.40.112` with the `known` tag.
 
 `hexer.ws.lab` resolves forward and backward, because dnsmasq registers DHCP clients under `ws.lab` itself.
-
-## Still to do
-
-Take a snapshot (build step 10), and capture `qm config 240` and the network config for [config/](config/).

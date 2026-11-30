@@ -54,16 +54,3 @@ warden's input and forward chains drop by default. Output is accept for now ([I-
 | Home LAN | every lab VLAN to `10.10.100.0/24` is dropped |
 
 The live ruleset is in [hosts/warden/config/](../hosts/warden/config/).
-
-## IDs
-
-| ID | Box |
-|---|---|
-| 201 | portal |
-| 202 | warden |
-| 210 | herald |
-| 220 | familiar |
-| 230 | seer |
-| 240 | hexer |
-
-If I lock myself out of warden, the fix is the Proxmox console and `sudo nft flush ruleset`.
