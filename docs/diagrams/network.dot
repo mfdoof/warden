@@ -1,0 +1,40 @@
+// Wardstone: logical network, zones and allowed/blocked flows
+// Render: dot -Tsvg network.dot -o network.svg
+digraph network {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=16, nodesep=0.6, ranksep=0.7, bgcolor="white",
+         label="Wardstone network: zones and flows\n\n", labelloc=t, newrank=true];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555"];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555", arrowhead=none];
+
+  internet [label="Internet", shape=ellipse, fillcolor="#ffffff"];
+  homelan  [label="Home LAN\n10.10.100.0/24", shape=ellipse, fillcolor="#ffffff"];
+  portal [label="portal (router)\nNAT, DNS forwarder, NTP\ntransit 10.255.0.1"];
+  warden [label="warden (firewall)\ninput/forward: default drop\ntransit 10.255.0.2"];
+
+  subgraph cluster_40 { label="VLAN 40  attacker\n10.10.40.0/24"; fontsize=11; style="rounded,filled"; fillcolor="#f8efdc"; color="#c0a06a";
+    hexer [label="hexer (Kali)\n.112 reserved\ninternet on demand"]; }
+  subgraph cluster_20 { label="VLAN 20  victim\n10.10.20.0/24"; fontsize=11; style="rounded,filled"; fillcolor="#f8e3e3"; color="#c07a7a";
+    familiar [label="familiar (Metasploitable)\nplanned, DHCP\nno internet (logged)", style="rounded,filled,dashed"]; }
+  subgraph cluster_10 { label="VLAN 10  services\n10.10.10.0/24"; fontsize=11; style="rounded,filled"; fillcolor="#e3f1e3"; color="#7aa77a";
+    herald [label="herald\nDHCP + DNS (ws.lab)\n.10, web only"]; }
+  subgraph cluster_30 { label="VLAN 30  monitor\n10.10.30.0/24"; fontsize=11; style="rounded,filled"; fillcolor="#e3e9f8"; color="#7a8cc0";
+    seer [label="seer\nplanned\nweb only", style="rounded,filled,dashed"]; }
+
+  internet -> portal [label=" NAT"];
+  portal -> warden [label=" transit /30"];
+  portal -> homelan [label=" eth0", constraint=false];
+  { rank=same; portal; homelan; }
+
+  warden -> hexer    [label=" gw .1"];
+  warden -> familiar [label=" gw .1", style=dashed];
+  warden -> herald   [label=" gw .1"];
+  warden -> seer     [label=" gw .1", style=dashed];
+  { rank=same; hexer; familiar; herald; seer; }
+
+  hexer -> familiar [xlabel="allowed  ", color="#2e7d32", fontcolor="#2e7d32", arrowhead=normal, constraint=false];
+  familiar -> hexer [xlabel="  blocked", color="#c62828", fontcolor="#c62828", style=dashed, arrowhead=normal, constraint=false];
+
+  note [shape=note, fillcolor="#ffffff", fontsize=10, label="All lab VLANs to Home LAN: blocked on warden\lAttacker to victim: allowed\lVictim to attacker: blocked (no reverse shells)\lDHCP: VLAN 20/40 relayed by warden to herald\lDNS: lab to herald, herald to portal\lNTP: lab to portal only\l"];
+  { rank=same; warden; note; }
+  warden -> note [style=invis];
+}

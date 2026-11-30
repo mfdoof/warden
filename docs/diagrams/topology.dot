@@ -1,0 +1,40 @@
+// Wardstone: physical/virtual topology on baz (Proxmox VE)
+// Render: dot -Tsvg topology.dot -o topology.svg
+graph topology {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.4, ranksep=0.6, bgcolor="white",
+         label="Wardstone topology (baz, Proxmox VE)", labelloc=t, fontsize=16];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555"];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555"];
+
+  internet [label="Internet", shape=ellipse, fillcolor="#ffffff"];
+  homerouter [label="Home router\n10.10.100.1", fillcolor="#ffffff"];
+  homelan [label="Home LAN\n10.10.100.0/24", shape=ellipse, fillcolor="#ffffff"];
+
+  subgraph cluster_baz {
+    label="baz (Proxmox VE)"; style="rounded"; color="#888888"; fontsize=12;
+
+    vmbr0  [label="vmbr0\nhome bridge", shape=box, style="filled", fillcolor="#dbe8f5"];
+    vmbr11 [label="vmbr11\ntransit, no physical port", shape=box, style="filled", fillcolor="#dbe8f5"];
+    vmbr10 [label="vmbr10\nlab, VLAN aware, no physical port", shape=box, style="filled", fillcolor="#dbe8f5"];
+
+    portal [label="VM 201  portal\nVyOS Stream\neth0 10.10.100.201/24\neth1 10.255.0.1/30"];
+    warden [label="VM 202  warden\nDebian + nftables\nens18 10.255.0.2/30\nens19 trunk (VLAN 10/20/30/40)"];
+
+    herald   [label="CT 210  herald\ndnsmasq\n10.10.10.10"];
+    familiar [label="VM 220  familiar\nMetasploitable\n(planned)", style="rounded,filled,dashed"];
+    seer     [label="VM 230  seer\nWazuh / Security Onion\n(planned)", style="rounded,filled,dashed"];
+    hexer    [label="VM 240  hexer\nKali\n10.10.40.112"];
+  }
+
+  internet -- homerouter -- homelan -- vmbr0;
+  vmbr0  -- portal [label="eth0"];
+  portal -- vmbr11 [label="eth1"];
+  vmbr11 -- warden [label="ens18"];
+  warden -- vmbr10 [label="ens19 (trunk)"];
+  vmbr10 -- herald   [label="tag 10"];
+  vmbr10 -- familiar [label="tag 20", style=dashed];
+  vmbr10 -- seer     [label="tag 30", style=dashed];
+  vmbr10 -- hexer    [label="tag 40"];
+
+  { rank=same; herald; familiar; seer; hexer; }
+}

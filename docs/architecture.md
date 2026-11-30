@@ -4,34 +4,11 @@ Wardstone runs on baz, a Proxmox VE host that only does lab work. My main home s
 
 ## Topology
 
-```
-                  [ Home LAN 10.10.100.0/24 / Internet ]
-                                  |
-                                vmbr0
-                                  |  eth0 10.10.100.201
-                       +----------------------+
-                       |  201 portal          |  VyOS: NAT, routes,
-                       |      (router)        |  DNS forwarder, NTP
-                       +----------------------+
-                                  |  eth1 10.255.0.1
-                       vmbr11 (transit) 10.255.0.0/30
-                                  |  ens18 10.255.0.2
-                       +----------------------+
-                       |  202 warden          |  Debian + nftables,
-                       |     (firewall)       |  DHCP relay
-                       +----------------------+
-                                  |  ens19 trunk (.10 .20 .30 .40 = x.x.x.1)
-           vmbr10 (isolated, VLAN aware, no physical port)
-        |                 |                 |                 |
-    VLAN 10           VLAN 20           VLAN 30           VLAN 40
- 10.10.10.0/24     10.10.20.0/24     10.10.30.0/24     10.10.40.0/24
-        |                 |                 |                 |
-+--------------+  +--------------+  +--------------+  +--------------+
-| 210 herald   |  | 220 familiar |  | 230 seer     |  | 240 hexer    |
-| dnsmasq LXC  |  |Metasploitable|  |Wazuh/SecOnion|  | Kali         |
-| services     |  | victim       |  | monitor      |  | attacker     |
-+--------------+  +--------------+  +--------------+  +--------------+
-```
+![Wardstone topology on baz](diagrams/topology.svg)
+
+![Wardstone network: zones and flows](diagrams/network.svg)
+
+Both diagrams are made with Graphviz. The sources are [topology.dot](diagrams/topology.dot) and [network.dot](diagrams/network.dot), and `dot -Tsvg <file>.dot -o <file>.svg` rebuilds them.
 
 portal and warden are split on purpose. portal faces the outside and does NAT. warden only sees the transit link and the lab VLANs, and it does all the filtering. Every packet between two lab zones has to cross warden (router on a stick).
 

@@ -21,29 +21,9 @@ The theme shows up in the doc headings too. Setup steps are "incantations" and m
 
 ## Network
 
-```
-                  [ Home LAN / Internet ]
-                            |
-                          vmbr0
-                            |
-                 +---------------------+
-                 |  portal (VyOS)      |  NAT, routes, DNS forwarder, NTP
-                 +---------------------+
-                            |
-                 vmbr11 transit 10.255.0.0/30
-                            |
-                 +---------------------+
-                 |  warden (Debian)    |  nftables, DHCP relay
-                 +---------------------+
-                            |  trunk: VLAN 10, 20, 30, 40
-             vmbr10 (isolated, VLAN aware, no physical port)
-        |               |               |               |
-    VLAN 10         VLAN 20         VLAN 30         VLAN 40
-   services         victim          monitor        attacker
-    herald         familiar          seer           hexer
-```
+![Wardstone network: zones and flows](docs/diagrams/network.svg)
 
-Every lab VLAN is blocked from reaching my home LAN. The attacker can reach the victim, but the victim can't connect back to the attacker, so reverse shells fail on purpose. More detail is in [docs/architecture.md](docs/architecture.md).
+Every lab VLAN is blocked from reaching my home LAN. The attacker can reach the victim, but the victim can't connect back to the attacker, so reverse shells fail on purpose. The physical layout on the Proxmox host and the full address plan are in [docs/architecture.md](docs/architecture.md).
 
 ## Status
 
