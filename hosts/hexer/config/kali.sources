@@ -1,0 +1,7 @@
+# hexer: /etc/apt/sources.list.d/kali.sources (DEB822 format)
+# Last capture: 2026-11-30.
+Types:deb
+URIs:http://http.kali.org/kali/
+Suites:kali-rolling
+Components:main contrib non-free non-free-firmware
+Signed-By:/usr/share/keyrings/kali-archive-keyring.gpg

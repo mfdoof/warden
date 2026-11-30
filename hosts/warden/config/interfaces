@@ -1,0 +1,32 @@
+# warden: /etc/network/interfaces
+# Note: dns-nameservers does nothing without the resolvconf package.
+
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto ens18
+iface ens18 inet static
+	address 10.255.0.2/30
+	gateway 10.255.0.1
+	dns-nameservers 10.255.0.1
+
+auto ens19
+iface ens19 inet manual
+
+auto ens19.10
+iface ens19.10 inet static
+	address 10.10.10.1/24
+
+auto ens19.20
+iface ens19.20 inet static
+	address 10.10.20.1/24
+
+auto ens19.30
+iface ens19.30 inet static
+	address 10.10.30.1/24
+
+auto ens19.40
+iface ens19.40 inet static
+	address 10.10.40.1/24

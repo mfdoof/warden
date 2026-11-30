@@ -1,0 +1,4 @@
+# hexer: /etc/network/interfaces (relevant lines)
+# The installer wrote ens18 here; the real interface is eth0 (write-up 012).
+allow-hotplug eth0
+iface eth0 inet dhcp

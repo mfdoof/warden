@@ -1,0 +1,4 @@
+# herald: /etc/hosts, Proxmox-managed block only
+# --- BEGIN PVE ---
+10.10.10.10 ws-herald.ws.lab ws-herald
+# --- END PVE ---
